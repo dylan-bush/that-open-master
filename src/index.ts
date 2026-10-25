@@ -1,8 +1,15 @@
 //THIS FILE wires DOM elements to behavior, like buttons, forms, and modals
 //The Document Object Model (DOM) connects web pages to scripts or programming languages by representing the structure of a document—such as the HTML representing a web page—in memory.
 
+import * as THREE from "three";
+import { GUI } from "three/examples/jsm/libs/lil-gui.module.min.js";
+import {OrbitControls} from "three/examples/jsm/controls/OrbitControls";
+import {OBJLoader} from "three/examples/jsm/loaders/OBJLoader";
+import {MTLLoader} from "three/examples/jsm/loaders/MTLLoader";
+import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader";
 import { Project, IProject, ProjectStatus, ProjectRole, IToDo } from "./classes/Project";
 import { ProjectsManager } from "./classes/ProjectsManager"
+
 
 (window as any).ProjectsManager = ProjectsManager;//expose ProjectsManager to the browser console for testing
 
@@ -44,7 +51,9 @@ const defaultProject: IProject = {
     projectRole: "engineer",
     projectCompletionDate: new Date("2023-12-31")
 };
-projectsManager.newProject(defaultProject);
+
+const project = projectsManager.newProject(defaultProject);
+project.ui.click();
 
 //NEW PROJECT MODAL
 //get new project button by ID
@@ -336,3 +345,100 @@ if (projectsNavBtn) {
         }
     });
 }
+
+
+//Three.js viewer and scene setup
+const scene = new THREE.Scene();
+//scene.background = new THREE.Color(0xeeeeee);
+
+const viewerContainer = document.getElementById("viewer-container") as HTMLElement;
+const camera = new THREE.PerspectiveCamera(75);
+camera.position.z = 5;
+
+const renderer = new THREE.WebGLRenderer({alpha: true, antialias: true});
+viewerContainer.append(renderer.domElement);
+//renderer.setSize(containerDimensions.width, containerDimensions.height);
+
+
+function resizeViewer() {
+    const containerDimensions = viewerContainer.getBoundingClientRect();
+    renderer.setSize(containerDimensions.width, containerDimensions.height);
+    const aspectRatio = containerDimensions.width / containerDimensions.height;
+    camera.aspect = aspectRatio;
+    camera.updateProjectionMatrix();
+}
+
+window.addEventListener("resize", resizeViewer);
+
+resizeViewer(); // Call once to set initial size
+
+const boxGeometry = new THREE.BoxGeometry();
+const material = new THREE.MeshStandardMaterial();
+const cube = new THREE.Mesh(boxGeometry, material);
+
+const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+directionalLight.position.set(5, 5, 5);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+
+scene.add(cube, directionalLight, directionalLight.target, ambientLight);
+
+const cameraControls = new OrbitControls(camera, viewerContainer);
+
+function renderScene() {
+    renderer.render(scene, camera);
+    requestAnimationFrame(renderScene);
+}
+
+renderScene();
+
+const dlightHelper = new THREE.DirectionalLightHelper( directionalLight, 5 );
+const axesHelper = new THREE.AxesHelper( 5 );
+const gridHelper = new THREE.GridHelper( 10, 10 );
+gridHelper.material.transparent = true;
+gridHelper.material.opacity = 0.25;
+gridHelper.material.color = new THREE.Color("808080");
+
+scene.add( axesHelper, gridHelper, dlightHelper );
+
+const gui = new GUI();
+
+const cubeControls = gui.addFolder("Cube");
+cubeControls.add(cube.position, "x", -5, 5).name("Position X");
+cubeControls.add(cube.position, "y", -5, 5).name("Position Y");
+cubeControls.add(cube.position, "z", -5, 5).name("Position Z");
+cubeControls.add(cube, "visible").name("Visible");
+cubeControls.addColor(cube.material, "color").name("Color");
+
+const lightControls = gui.addFolder("Directional Light");
+lightControls.add(directionalLight.scale, "x", 0.1, 1).name("Scale X");
+lightControls.add(directionalLight.scale, "y", 0.1, 1).name("Scale Y");
+lightControls.add(directionalLight.scale, "z", 0.1, 1).name("Scale Z");
+lightControls.add(directionalLight.position, "x", -10, 10).name("Position X").onChange(() => dlightHelper.update());
+lightControls.add(directionalLight.position, "y", -10, 10).name("Position Y").onChange(() => dlightHelper.update());
+lightControls.add(directionalLight.position, "z", -10, 10).name("Position Z").onChange(() => dlightHelper.update());
+lightControls.add(directionalLight, "intensity", 0, 2).name("Intensity");
+lightControls.addColor(directionalLight, "color").name("Color");
+lightControls.add(dlightHelper, "visible").name("Helper Visible");
+lightControls.add(directionalLight.target.position, "x", -10, 10).name("Target X").onChange(() => dlightHelper.update());
+lightControls.add(directionalLight.target.position, "y", -10, 10).name("Target Y").onChange(() => dlightHelper.update());
+lightControls.add(directionalLight.target.position, "z", -10, 10).name("Target Z").onChange(() => dlightHelper.update());
+
+
+const objLoader = new OBJLoader();
+const mtlLoader = new MTLLoader();
+const gltfLoader = new GLTFLoader();
+
+
+/*
+mtlLoader.load("../assets/Gear/Gear1.mtl", (material) => {
+    material.preload();
+    objLoader.setMaterials(material);
+    objLoader.load("../assets/Gear/Gear1.obj", (mesh) => {
+      scene.add(mesh);
+    })
+});
+*/
+
+gltfLoader.load("../assets/SheenChair.glb", (gltf) => {
+    scene.add(gltf.scene);
+})
