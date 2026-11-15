@@ -1,14 +1,27 @@
 //THIS FILE wires DOM elements to behavior, like buttons, forms, and modals
 //The Document Object Model (DOM) connects web pages to scripts or programming languages by representing the structure of a document—such as the HTML representing a web page—in memory.
-
+import * as React from "react";
+import * as ReactDOM from "react-dom/client";
+import { Sidebar } from "./react-components/sidebar";
+import { ProjectsPage } from "./react-components/ProjectsPage";
 import * as THREE from "three";
 import { GUI } from "three/examples/jsm/libs/lil-gui.module.min.js";
-import {OrbitControls} from "three/examples/jsm/controls/OrbitControls";
-import {OBJLoader} from "three/examples/jsm/loaders/OBJLoader";
-import {MTLLoader} from "three/examples/jsm/loaders/MTLLoader";
-import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader";
+import {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";
+import {OBJLoader} from "three/examples/jsm/loaders/OBJLoader.js";
+import {MTLLoader} from "three/examples/jsm/loaders/MTLLoader.js";
+import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Project, IProject, ProjectStatus, ProjectRole, IToDo } from "./classes/Project";
 import { ProjectsManager } from "./classes/ProjectsManager"
+
+const rootElement = document.getElementById("app") as HTMLDivElement;
+const appRoot = ReactDOM.createRoot(rootElement);
+appRoot.render(
+    <>
+    <Sidebar />
+    <ProjectsPage />
+    </>
+    
+);
 
 
 (window as any).ProjectsManager = ProjectsManager;//expose ProjectsManager to the browser console for testing

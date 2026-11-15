@@ -8,112 +8,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <aside id="sidebar">
-        <img id="company-logo" src="./assets/company-logo.svg" alt="Construction Company Logo">
-        <ul id="nav-buttons">
-            <li id="projects-nav-btn">
-                <span class="material-icons-round">
-                    apartment</span>
-                    Projects</li>
-            <li id="process-nav-btn">
-                <span class="material-icons-round">
-                    description</span>
-                    Process</li>
-            <li id="people-nav-btn">
-                <span class="material-icons-round">
-                    people</span>
-                    People</li>
-        </ul>
-    </aside>
+    <div id="app">  </div>
     
     <main id="content">
         <!-- PROJECTS PAGE -->
         
-        <div class="page" id="projects-page">  
 
-            <!-- PROJECTS POPUP MODAL -->
-            <dialog id="new-project-modal">
-                <form id="new-project-form">
-                    <h2>New Project</h2>
-                    <div class="input-list">
-                        <div class="form-field-container">
-                            <div class="field-label">
-                            <span class="material-icons-round">apartment</span>
-                            <label>Project Name</label>
-                            </div>
-                            
-                            <input name="projectName" type="text" placeholder="Enter a name for the project...">
-                            <p id="project-name-error" class="field-error"></p>
-                            <p class="field-tip">
-                            TIP: This name should be short and descriptive.
-                            </p>
-                        </div>
-    
-                        <div class="form-field-container">
-                            <div class="field-label">
-                            <span class="material-icons-round">text_snippet</span>
-                            <label>Project Description</label>
-                            </div>
-    
-                            <textarea name="projectDescription" cols="30" rows="5" placeholder="Write a brief description of the project..."></textarea>
-                        </div>
-    
-                        <div class="form-field-container">
-                            <div class="field-label">
-                                <span class="material-icons-round">people</span>
-                                <label>Role</label>
-                            </div>
-                            
-                            <select name="projectRole">
-                                <option>Architect</option>
-                                <option>Engineer</option>
-                                <option>Developer</option>
-                            </select>
-                        </div>
-    
-                        <div class="form-field-container">
-                            <div class="field-label">
-                                <span class="material-icons-round">incomplete_circle</span>
-                                <label>Status</label>
-                            </div>
-                            <select name="projectStatus">
-                                <option>Pending</option>
-                                <option>Active</option>
-                                <option>Completed</option>
-                            </select>
-                        </div>
-    
-                         <div class="form-field-container">
-                            <div class="field-label">
-                            <span class="material-icons-round">calendar_month</span>
-                            <label>Target Completion Date</label>
-                            </div>
-                            
-                            <input name="projectCompletionDate" type="date">
-                        </div>
-                    </div>
-    
-    
-                    <div style="display: flex; justify-content: flex-end; gap: 10px; padding: 20px 20px 20px 0px;">
-                        <button id="cancel-project-btn" type="button">Cancel</button>
-                        <button type="submit">Accept</button>
-                    </div>
-
-                </form>
-            </dialog>
-            <!-- END PROJECTS POPUP MODAL -->
-
-            <!-- PROJECTS PAGE CONTENT -->
-            <header>
-                <h2>Projects</h2>
-                <div style="display: flex; align-items: center; column-gap: 10px;">
-                    <span class="material-icons-round" id="export-btn">file_download</span>
-                    <span class="material-icons-round" id="import-btn">file_upload</span>
-                    <button id="new-project-btn"><span class="material-icons-round">add</span> New Project</button>
-                </div>
-            </header>
-            <div id="project-list"></div>
-        </div>
 
         <!-- PROJECT DETAILS PAGE -->
 
@@ -524,7 +424,7 @@
         <!-- end users  page -->
 
     </main>
-    <script type="module" src="./src/index.ts"></script>
+    <script type="module" src="./src/index.tsx"></script>
 
     <!-- ERROR MESSAGES -->
 

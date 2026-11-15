@@ -4,13 +4,10 @@ import { IProject, IToDo, Project } from "./Project";
 
 export class ProjectsManager {
     list: Project[] = [];
-    ui: HTMLElement
     selectedProject: Project | null = null;
     selectedTodo: IToDo | null = null;
 
-    constructor(container: HTMLElement) {
-        this.ui = container;
-    }
+
 
     //Creates a new project and adds it to the list of projects. It also creates the project's UI card and appends it to the container.
     newProject(projectData: IProject) {
@@ -38,7 +35,7 @@ export class ProjectsManager {
             detailsPage.classList.remove("hidden");
             this.setDetailsPage(project);
         });
-        this.ui.append(project.ui);
+        //this.ui.append(project.ui);
         this.list.push(project);
         return project;
     }
