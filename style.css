@@ -97,6 +97,11 @@ button:hover {
   row-gap: 15px;
 }
 
+#nav-buttons a {
+  text-decoration: none;
+  color: white;
+}
+
 #nav-buttons li {
   list-style-type: none;
   padding: 15px;

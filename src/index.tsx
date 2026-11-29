@@ -16,13 +16,16 @@ appRoot.render(
   <>
     <Router.BrowserRouter>
       <Sidebar />
-      <ProjectsPage />
-      <ProjectDetailsPage />
+      <Router.Routes>
+        <Router.Route path="/" element={<ProjectsPage />} />
+        <Router.Route path="/project/" element={<ProjectDetailsPage />} />
+      </Router.Routes>
     </Router.BrowserRouter>
   </>
 )
 
 //ThreeJS viewer
+/*
 const scene = new THREE.Scene()
 
 const viewerContainer = document.getElementById("viewer-container") as HTMLElement
@@ -92,3 +95,4 @@ mtlLoader.load("../assets/Gear/Gear1.mtl", (materials) => {
     scene.add(mesh)
   })
 })
+*/
