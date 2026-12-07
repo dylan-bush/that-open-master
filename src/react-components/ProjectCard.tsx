@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as Router from "react-router-dom";
 import { Project } from '../classes/Project';
 
 interface Props {
@@ -8,8 +7,7 @@ interface Props {
 
 export function ProjectCard(props: Props) {
   return (
-    <Router.Link to={`/project/`}>
-      <div className="project-card">
+    <div className="project-card">
         <div className="card-header">
           <p
             style={{
@@ -44,7 +42,5 @@ export function ProjectCard(props: Props) {
             <p>{ props.project.progress * 100}%</p>
           </div>
         </div>
-    </div>
-    </Router.Link>
-)
+    </div>)
 }

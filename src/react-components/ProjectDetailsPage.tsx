@@ -1,6 +1,23 @@
 import * as React from 'react';
+import * as Router from "react-router-dom";
+import { ProjectsManager } from '../classes/ProjectsManager';
 
-export function ProjectDetailsPage() {
+interface Props {
+  projectsManager: ProjectsManager;
+}
+
+export function ProjectDetailsPage(props: Props) {
+    const routeParams = Router.useParams<{id: string}>()
+    console.log("Route params:", routeParams)
+    if (!routeParams.id) {
+        return <p>Project ID not provided in the route.</p>
+    }
+
+    const project = props.projectsManager.getProject(routeParams.id)
+    if (!project) {
+        return <p>Project not found.</p>
+    }
+
     return (
         <div className="page" id="project-details">
         <header>
