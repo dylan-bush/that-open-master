@@ -43,7 +43,7 @@ export function ProjectsPage(props: Props) {
       description: formData.get("description") as string,
       status: formData.get("status") as ProjectStatus,
       userRole: formData.get("userRole") as UserRole,
-      finishDate: new Date(formData.get("finishDate") as string)
+      finishDate: new Date(`${formData.get("finishDate")}T00:00:00`)
     }
     try {
       const project = props.projectsManager.newProject(projectData)

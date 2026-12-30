@@ -69,9 +69,10 @@ export class ProjectsManager {
       const projects: IProject[] = JSON.parse(json as string)
       for (const project of projects) {
         try {
+          project.finishDate = new Date(project.finishDate)
           this.newProject(project)
         } catch (error) {
-          
+          console.error(error)
         }
       }
     })
